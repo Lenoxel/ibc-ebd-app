@@ -4,6 +4,8 @@ import { ToastButton, ToastController } from '@ionic/angular';
 import { FakeArrayPipe } from 'src/app/pipes/fake-array/fake-array.pipe';
 
 enum UnitValue {
+  minute = 60 * 1000,
+  hour = 60 * 60 * 1000,
   day = 24 * 60 * 60 * 1000,
   month = 30 * 24 * 60 * 60 * 1000,
   year = 365 * 24 * 60 * 60 * 1000,
@@ -112,11 +114,23 @@ export class UtilService {
     return `${day}/${month}/${year}`;
   }
 
-  olderThan(date: string, amount: number, unit: 'days' | 'months' | 'years') {
+  olderThan(
+    date: string,
+    amount: number,
+    unit: 'minutes' | 'hours' | 'days' | 'months' | 'years',
+  ) {
     const now = new Date();
     const dateToCompare = new Date(date);
 
     switch (unit) {
+      case 'minutes':
+        return (
+          now.getTime() - dateToCompare.getTime() > amount * UnitValue.minute
+        );
+      case 'hours':
+        return (
+          now.getTime() - dateToCompare.getTime() > amount * UnitValue.hour
+        );
       case 'days':
         return now.getTime() - dateToCompare.getTime() > amount * UnitValue.day;
       case 'months':
