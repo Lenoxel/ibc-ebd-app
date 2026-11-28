@@ -95,33 +95,32 @@ export class AuthService {
   ) {
     const hasEmail = !!currentEmail;
 
-    const oldPassword =
+    const passwordNeedsUpdate =
       !passwordChangedAt ||
       this.utilService.olderThan(passwordChangedAt, 120, 'days');
 
-    let userShouldSeeAlert = false;
+    let showAlert = false;
 
     const lastTimeUserSawAlert = await this.storageService.get(
       'lastTimeUserSawAlert',
     );
+
     if (lastTimeUserSawAlert) {
-      userShouldSeeAlert = this.utilService.olderThan(
-        lastTimeUserSawAlert,
-        1,
-        'days',
-      );
+      showAlert = this.utilService.olderThan(lastTimeUserSawAlert, 1, 'days');
+    } else {
+      showAlert = true;
     }
 
     const inputs: AlertInput[] = [];
 
-    if (userShouldSeeAlert && (!hasEmail || oldPassword)) {
+    if (showAlert && (!hasEmail || passwordNeedsUpdate)) {
       let header = '';
       let message = '';
 
       let eyePasswordIconTop = '52.5%';
       let eyePasswordConfirmIconTop = '68.5%';
 
-      if (!hasEmail && oldPassword) {
+      if (!hasEmail && passwordNeedsUpdate) {
         header = 'Atualização de informações de acesso';
         message =
           'Já faz um tempo que você não atualiza suas informações de acesso.';
