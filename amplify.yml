@@ -4,9 +4,10 @@ frontend:
     preBuild:
       commands:
         - npm ci
+        - yum install -y https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
     build:
       commands:
-        - npm run test:ci
+        - CHROME_BIN=/usr/bin/google-chrome npm run test:ci
         - npm run build:prod
   artifacts:
     baseDirectory: www
