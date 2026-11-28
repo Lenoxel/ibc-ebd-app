@@ -1,5 +1,8 @@
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed, waitForAsync } from '@angular/core/testing';
+import { SwUpdate } from '@angular/service-worker';
+import { EMPTY } from 'rxjs';
+import { UtilService } from './services/util/util.service';
 
 import { AppComponent } from './app.component';
 
@@ -10,6 +13,17 @@ describe('AppComponent', () => {
     TestBed.configureTestingModule({
       declarations: [AppComponent],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      providers: [
+        {
+          provide: SwUpdate,
+          useValue: {
+            isEnabled: false,
+            versionUpdates: EMPTY,
+            activateUpdate: jasmine.createSpy('activateUpdate'),
+          },
+        },
+        { provide: UtilService, useValue: {} },
+      ],
     }).compileComponents();
   }));
 

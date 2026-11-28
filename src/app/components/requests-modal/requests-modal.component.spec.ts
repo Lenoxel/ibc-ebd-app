@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { of } from 'rxjs';
+import { EbdService } from 'src/app/services/ebd/ebd.service';
 
 import { RequestsModalComponent } from './requests-modal.component';
 
@@ -9,8 +10,17 @@ describe('RequestsModalComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ RequestsModalComponent ],
-      imports: [IonicModule.forRoot()]
+      imports: [RequestsModalComponent],
+      providers: [
+        {
+          provide: EbdService,
+          useValue: {
+            getEbdMembersRequestsToJoinClass: jasmine
+              .createSpy('getEbdMembersRequestsToJoinClass')
+              .and.returnValue(of([])),
+          },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(RequestsModalComponent);

@@ -1,5 +1,8 @@
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
+import { BehaviorSubject } from 'rxjs';
+import { AuthService } from 'src/app/services/auth/auth.service';
 
 import { LoginPage } from './login.page';
 
@@ -10,7 +13,11 @@ describe('LoginPage', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ LoginPage ],
-      imports: [IonicModule.forRoot()]
+      imports: [HttpClientTestingModule, IonicModule.forRoot()],
+      providers: [{
+        provide: AuthService,
+        useValue: { $user: new BehaviorSubject(null) },
+      }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LoginPage);
