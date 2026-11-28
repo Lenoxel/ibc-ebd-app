@@ -10,6 +10,7 @@
     "build:prod": "ng build --configuration production",
     "docker:start": "docker run --name ibcebd_container --network host ibcebd:v1",
     "test": "ng test",
+    "test:ci": "ng test --configuration=ci --browsers=ChromeHeadlessNoSandbox",
     "lint": "ng lint",
     "e2e": "ng e2e",
     "hmr": "ng serve --configuration hmr"

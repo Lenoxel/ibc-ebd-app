@@ -39,4 +39,5 @@ describe('UtilService', () => {
       const date = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(); // 2 days ago
       expect(service.olderThan(date, 1, 'days')).toBe(true);
     });
+  });
 });
