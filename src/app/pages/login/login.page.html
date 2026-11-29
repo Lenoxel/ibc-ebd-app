@@ -5,45 +5,101 @@
 </ion-header>
 
 <ion-content>
-  <form (ngSubmit)="login()" [formGroup]="credentialsFormGroup">
-    <div class="input-group">
-      <ion-item color="light">
+  <form (ngSubmit)="login()" [formGroup]="credentialsFormGroup" novalidate>
+    <h1 class="page-title">Entrar</h1>
+
+    <div *ngIf="loginError" class="login-error" role="alert">
+      <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+      <span>{{ loginError }}</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Usuário ou email</label>
+      <ion-item
+        color="light"
+        lines="none"
+        class="field-box"
+        [class.field-box--invalid]="(username?.dirty || username?.touched) && username.invalid"
+      >
         <ion-input
           type="text"
-          placeholder="Login"
+          placeholder="Ex.: joao.silva ou seu@email.com"
+          aria-label="Usuário ou email"
+          autocomplete="username"
+          autocapitalize="none"
+          autocorrect="off"
+          [spellcheck]="false"
           formControlName="username"
+          (ionInput)="loginError = null"
         ></ion-input>
       </ion-item>
-      <div *ngIf="(username.dirty) && username.errors" class="errors">
-        <span *ngIf="username.errors?.required">O login é obrigatório</span>
+      <p class="field-hint ion-text-center">
+        Pode ser o seu usuário ou o email que você preencheu na atualização do
+        cadastro.
+      </p>
+      <div
+        *ngIf="(username?.dirty || username?.touched) && username?.errors"
+        class="field-error"
+        role="alert"
+      >
+        <span *ngIf="username?.errors?.required"
+          >Informe seu usuário ou email</span
+        >
       </div>
+    </div>
 
-      <ion-item color="light">
+    <div class="field">
+      <label class="field-label">Senha</label>
+      <ion-item
+        color="light"
+        lines="none"
+        class="field-box"
+        [class.field-box--invalid]="(password?.dirty || password?.touched) && password?.invalid"
+      >
         <ion-input
           [type]="isTextFieldType ? 'text' : 'password'"
           clearOnEdit="false"
-          placeholder="Senha"
+          aria-label="Senha"
+          autocomplete="current-password"
           formControlName="password"
+          (ionInput)="loginError = null"
         ></ion-input>
-        <ion-icon
+        <ion-button
+          slot="end"
+          fill="clear"
+          type="button"
+          class="toggle-password"
+          [attr.aria-label]="isTextFieldType ? 'Ocultar senha' : 'Mostrar senha'"
           (click)="togglePasswordFieldType()"
-          color="primary"
-          [name]="isTextFieldType ? 'eye-outline' : 'eye-off-outline'"
-        ></ion-icon>
+        >
+          <ion-icon
+            slot="start"
+            aria-hidden="true"
+            [name]="isTextFieldType ? 'eye-off-outline' : 'eye-outline'"
+          ></ion-icon>
+          {{ isTextFieldType ? 'Ocultar' : 'Mostrar' }}
+        </ion-button>
       </ion-item>
-      <div *ngIf="(password.dirty) && password.errors" class="errors">
-        <span *ngIf="password.errors?.required">A senha é obrigatória</span>
-        <span *ngIf="password.errors?.minlength"
+      <div
+        *ngIf="(password?.dirty || password?.touched) && password?.errors"
+        class="field-error"
+        role="alert"
+      >
+        <span *ngIf="password?.errors?.required">Informe sua senha</span>
+        <span *ngIf="password?.errors?.minlength"
           >A senha precisa ter pelo menos 8 caracteres</span
         >
       </div>
     </div>
 
-    <ion-button
-      type="submit"
-      expand="block"
-      [disabled]="!credentialsFormGroup?.valid"
-      >Login</ion-button
-    >
+    <ion-button type="submit" expand="block" size="large" class="login-button">
+      Entrar
+    </ion-button>
+
+    <!-- TODO: habilitar quando a recuperação de senha por email existir
+    <div class="forgot-link">
+      <a routerLink="/forgot-password">Esqueci minha senha</a>
+    </div>
+    -->
   </form>
 </ion-content>

@@ -1,22 +1,113 @@
 ion-content {
-    --padding-top: 10vh;
+    --padding-top: 6vh;
     --padding-start: 5vw;
     --padding-end: 5vw;
-    --background: var(--ion-color-light) url('../../../assets/icon/splash.png') no-repeat center center / cover !important;
+    --padding-bottom: 24px;
+    --background: #fff;
 }
- 
-.input-group {
-    background: #fff;
-    border-radius: 10px;
+
+.page-title {
+    margin: 0 0 24px;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+}
+
+.login-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    border: 2px solid var(--ion-color-danger);
+    border-radius: 12px;
+    background: #fdecea;
+    color: #7a1a15;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 600;
+
+    ion-icon {
+        flex-shrink: 0;
+        font-size: 24px;
+        color: var(--ion-color-danger);
+    }
+}
+
+.field {
+    margin-bottom: 24px;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+}
+
+.field-box {
+    --min-height: 56px;
+    --padding-start: 16px;
+    --inner-padding-end: 4px;
+    border: 2px solid #8b8ea8;
+    border-radius: 12px;
     overflow: hidden;
-    margin-bottom: 15px;
+
+    &--invalid {
+        border-color: var(--ion-color-danger);
+    }
+
+    ion-input {
+        --placeholder-color: #6b6e85;
+        --placeholder-opacity: 1;
+        font-size: 18px;
+    }
 }
- 
-.errors {
-    font-size: 14px;
-    color: #fff;
-    background: var(--ion-color-danger);
-    padding-left: 15px;
-    padding-top: 5px;
-    padding-bottom: 5px;
+
+.field-hint {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #4a4d63;
+}
+
+.field-error {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ion-color-danger-shade);
+}
+
+.toggle-password {
+    margin: 0;
+    min-height: 44px;
+    --color: var(--ion-color-primary);
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: none;
+}
+
+.login-button {
+    --border-radius: 12px;
+    height: 56px;
+    font-size: 19px;
+    font-weight: 700;
+    text-transform: none;
+}
+
+.forgot-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+
+    a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ion-color-primary);
+    }
 }
