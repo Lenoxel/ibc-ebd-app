@@ -84,13 +84,19 @@ export class AuthService {
     await this.userShouldUpdateInfo(
       user.userId,
       user.email,
+      user.whatsapp,
       user.passwordChangedAt,
     );
+  }
+
+  async handleWhatsappUpdate(userId: number, currentWhatsappNumber: string) {
+    // crate the alert logic here
   }
 
   async userShouldUpdateInfo(
     userId,
     currentEmail = '',
+    currentWhatsapp = '',
     passwordChangedAt = null,
   ) {
     const hasEmail = !!currentEmail;
@@ -204,6 +210,7 @@ export class AuthService {
             role: 'cancel',
             handler: async () => {
               await this.storageService.set('lastTimeUserSawAlert', new Date());
+              await this.handleWhatsappUpdate(userId, currentWhatsapp);
             },
           },
           {
@@ -296,9 +303,11 @@ export class AuthService {
 
       await alert.present();
 
-      this.handleSeePassword(eyePasswordIconTop, 0);
+      if (passwordNeedsUpdate) {
+        this.handleSeePassword(eyePasswordIconTop, hasEmail ? 0 : 1);
 
-      this.handleSeePassword(eyePasswordConfirmIconTop, 1);
+        this.handleSeePassword(eyePasswordConfirmIconTop, hasEmail ? 1 : 2);
+      }
     }
   }
 

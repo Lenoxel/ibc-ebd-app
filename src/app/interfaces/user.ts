@@ -2,6 +2,7 @@ import { EntityBasic } from '../types';
 
 export interface IUser {
   email: string;
+  whatsapp?: string;
   exp: number;
   groups: EntityBasic[];
   classesAsATeacher: EntityBasic[];
