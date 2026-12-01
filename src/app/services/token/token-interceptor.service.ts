@@ -19,7 +19,9 @@ export class TokenInterceptorService {
     if (
       request.url?.includes('login') ||
       request.url?.includes('token/verify') ||
-      request.url?.includes('token/refresh')
+      request.url?.includes('token/refresh') ||
+      request.url?.includes('password_reset') ||
+      request.url?.includes('password_reset/confirm')
     ) {
       request = request.clone({
         setHeaders: {

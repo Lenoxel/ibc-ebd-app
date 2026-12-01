@@ -31,6 +31,10 @@ const routes: Routes = [
     path: 'people',
     loadChildren: () => import('./pages/people/people.module').then( m => m.PeoplePageModule)
   },
+  {
+    path: 'forgot-password',
+    loadChildren: () => import('./pages/forgot-password/forgot-password.module').then( m => m.ForgotPasswordPageModule)
+  },
 ];
 @NgModule({
   imports: [

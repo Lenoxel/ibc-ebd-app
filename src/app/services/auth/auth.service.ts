@@ -244,6 +244,21 @@ export class AuthService {
                 return false;
               }
 
+              if (email) {
+                const emailRegex =
+                  /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+                if (!emailRegex.test(email)) {
+                  this.utilService.showToastController(
+                    'Por favor, insira um email válido.',
+                    'danger',
+                    'top',
+                  );
+
+                  return false;
+                }
+              }
+
               const buttons = document.querySelectorAll('ion-alert button');
               buttons.forEach((button) => {
                 button.setAttribute('disabled', 'true');
@@ -366,5 +381,18 @@ export class AuthService {
         refresh: token.refresh,
       })),
     );
+  }
+
+  requestPasswordReset(email: string) {
+    return this.httpClient.post(`${API_ENDPOINT}/password_reset/`, {
+      email,
+    });
+  }
+
+  confirmPasswordReset(token: string, password: string) {
+    return this.httpClient.post(`${API_ENDPOINT}/password_reset/confirm/`, {
+      token,
+      password,
+    });
   }
 }
